@@ -1,0 +1,16 @@
+table,dimension,issue,rows_affected,action,justification,rows_before,rows_after,pct_of_table
+users,Uniqueness,duplicate user_id rows,100,"dropped, kept first",user_id is the primary key; exact duplicates would double-count users,10100,10000,0.99
+users,Validity,signup_date in dd/mm/YYYY format,150,parsed with explicit format,values are valid dates in a second format; nothing is lost by converting,10000,10000,1.5
+users,Validity,signup_date unparseable or outside the study window,0,dropped,cannot place the user in a cohort,10000,10000,0.0
+users,Consistency,county case/whitespace variants,393,stripped and title-cased,same county spelled differently would split groups,10000,10000,3.93
+users,Completeness,county missing,300,set to 'Unknown',keeps the user in all non-county analysis; flagged rather than guessed,10000,10000,3.0
+users,Consistency,channel label case variants,200,title-cased,'SOCIAL' and 'Social' are the same channel,10000,10000,2.0
+users,Completeness,age_band missing,500,set to 'Unknown',age is optional; imputing would invent demographics,10000,10000,5.0
+transactions,Uniqueness,duplicate txn_id rows,759,"dropped, kept first",double-counted transactions inflate GMV,95655,94896,0.79
+transactions,Consistency,user_id not in users (orphan),284,dropped,"broken foreign key: no signup date, channel or county to attribute",94896,94612,0.3
+transactions,Validity,"amount missing, zero or negative",472,dropped,not a real payment value,94612,94140,0.5
+transactions,Validity,"amount above KES 250,000 platform limit",186,dropped,implausible (values reach KES 1M vs a median near KES 1k); would distort means and GMV,94140,93954,0.2
+transactions,Completeness,product missing,1875,set to 'Unknown',"amount and date are valid, so keep for GMV; excluded from product mix interpretation",93954,93954,2.0
+transactions,Timeliness,txn_date after cutoff 2026-09-30,187,dropped,future-dated transactions cannot have happened,93954,93767,0.2
+transactions,Accuracy,txn_date before the user's signup_date,1408,dropped,"impossible sequence; cannot tell which date is wrong, so exclude (conservative)",93767,92359,1.5
+users,Privacy,phone_number (direct identifier) and raw user_id,10000,phone dropped; user_id replaced by salted SHA-256 user_key,outputs must not identify individuals (Kenya Data Protection Act 2019),10000,10000,100.0

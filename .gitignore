@@ -1,0 +1,5 @@
+data/raw/
+data/*.db
+*.db
+.ipynb_checkpoints/
+__pycache__/

@@ -1,0 +1,15 @@
+dimension,table,check,failing_rows,pct
+Completeness,users,county missing,305,3.02
+Completeness,users,age_band missing,506,5.01
+Completeness,transactions,product missing,1914,2.0
+Validity,users,signup_date not in YYYY-MM-DD,151,1.5
+Validity,users,signup_date unparseable,0,0.0
+Validity,transactions,amount <= 0,476,0.5
+Validity,transactions,"amount > 250,000 (above platform limit)",189,0.2
+Accuracy,transactions,txn_date before the user's signup_date,1423,1.49
+Consistency,users,county label not in canonical form (case/spaces),397,3.93
+Consistency,users,channel label not in canonical form (case),205,2.03
+Consistency,transactions,user_id not found in users (orphan),287,0.3
+Uniqueness,users,duplicate user_id rows,100,0.99
+Uniqueness,transactions,duplicate txn_id rows,759,0.79
+Timeliness,transactions,txn_date after cutoff 2026-09-30 (future-dated),190,0.2

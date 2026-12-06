@@ -1,0 +1,8 @@
+pandas
+numpy
+scipy
+matplotlib
+openpyxl
+jupyter
+nbconvert
+ipykernel
